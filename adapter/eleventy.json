@@ -1,0 +1,90 @@
+{
+  "id": "eleventy",
+  "name": "Eleventy",
+  "version": "1.0.0",
+  "tier": 3,
+  "beats": [
+    "html-tailwind"
+  ],
+  "description": "Eleventy (11ty) sites with Nunjucks, Liquid or WebC templates.",
+  "detect": {
+    "files": [
+      "{.eleventy.js,eleventy.config.{js,mjs,cjs}}",
+      "_includes/**",
+      "src/_includes/**"
+    ],
+    "deps": [
+      "@11ty/eleventy"
+    ],
+    "weights": {
+      "file": 0.3,
+      "dep": 0.6
+    }
+  },
+  "devServer": {
+    "command": "npx @11ty/eleventy --serve",
+    "url": "http://localhost:8080",
+    "timeoutSec": 60
+  },
+  "mapping": [
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "{src/,}_includes/**/*.{njk,liquid,webc,html}"
+    ],
+    "exclude": [
+      "{src/,}_includes/layouts/**"
+    ],
+    "kind": "eleventy-include"
+  },
+  "styling": [
+    {
+      "glob": "*.{njk,liquid,webc,html}",
+      "kind": "template-class"
+    }
+  ],
+  "tokenSinks": [
+    {
+      "kind": "css-vars",
+      "path": "src/css/main.css"
+    }
+  ],
+  "stripCheck": {
+    "build": [
+      "npx @11ty/eleventy"
+    ],
+    "outputGlobs": [
+      "_site/**/*.{html,js,css}"
+    ]
+  },
+  "promote": {
+    "routeFile": "src/{kebab}.njk",
+    "indexFile": "src/index.njk",
+    "componentFile": "src/_includes/components/{kebab}.njk",
+    "assetDir": "src/assets/",
+    "assetUrl": "/assets/",
+    "fontDir": "src/fonts/",
+    "fontInstall": "font-face",
+    "fontCss": "src/css/fonts.css",
+    "motion": "css",
+    "rules": "Write a Nunjucks page with front matter (layout: the existing base layout, permalink: /{kebab}/). Add passthrough copy for new asset folders in the Eleventy config. Reuse components from components.json."
+  },
+  "readOnly": [
+    {
+      "glob": "_site/**",
+      "message": "Build output is generated."
+    },
+    {
+      "glob": "vendor/**",
+      "message": "Dependencies are never edited; override in your own code."
+    },
+    {
+      "glob": "node_modules/**",
+      "message": "Dependencies are never edited; override in your own code."
+    }
+  ],
+  "editRulesFile": "skills/eleventy-design/SKILL.md"
+}

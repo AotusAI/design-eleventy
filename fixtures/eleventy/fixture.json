@@ -1,0 +1,18 @@
+{
+  "adapter": "eleventy",
+  "pages": [
+    {
+      "html": "rendered/index.html",
+      "clicks": [
+        {
+          "id": "title",
+          "expect": "src/index.njk:4"
+        },
+        {
+          "id": "card",
+          "expect": "src/_includes/components/card.njk:1"
+        }
+      ]
+    }
+  ]
+}
