@@ -14,5 +14,18 @@
         }
       ]
     }
-  ]
+  ],
+  "project": {
+    "eleventy.config.js": "export default function (c) { return { dir: { input: \"src\" } }; }\n",
+    "package.json": "{\n  \"name\": \"fixture\",\n  \"private\": true,\n  \"dependencies\": {},\n  \"devDependencies\": {\n    \"@11ty/eleventy\": \"^3.0.0\"\n  }\n}\n",
+    "src/_includes/components/card.njk": "<div class=\"card\">Eleventy card text</div>\n",
+    "src/_includes/layouts/base.njk": "<body>\n  {{ content | safe }}\n</body>\n",
+    "src/index.njk": "---\nlayout: layouts/base.njk\n---\n<h1 class=\"hero\">Eleventy home headline</h1>\n"
+  },
+  "production": {
+    "_site/index.html": "<h1 class=\"hero\">Eleventy home headline</h1>\n"
+  },
+  "rendered": {
+    "index.html": "<body><h1 id=\"title\" class=\"hero\">Eleventy home headline</h1><div id=\"card\" class=\"card\">Eleventy card text</div></body>\n"
+  }
 }
